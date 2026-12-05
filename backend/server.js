@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const pool = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
 const app = express();
 
 app.use(cors());
@@ -20,6 +21,8 @@ app.get("/db-test", async (req, res) => {
     res.status(500).json({ connected: false, error: err.message });
   }
 });
+
+app.use("/api/auth", authRoutes);
 
 const PORT = process.env.PORT || 5000;
 

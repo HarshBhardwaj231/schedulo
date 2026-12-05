@@ -52,3 +52,22 @@ CREATE TABLE IF NOT EXISTS appointments (
 
 CREATE INDEX IF NOT EXISTS idx_appointments_start ON appointments (start_time);
 CREATE INDEX IF NOT EXISTS idx_appointments_customer ON appointments (customer_id);
+
+CREATE TABLE IF NOT EXISTS staff_working_hours (
+  id SERIAL PRIMARY KEY,
+  staff_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  day_of_week SMALLINT NOT NULL CHECK (day_of_week BETWEEN 0 AND 6),
+  start_time TIME NOT NULL,
+  end_time TIME NOT NULL,
+  CHECK (end_time > start_time),
+  UNIQUE (staff_id, day_of_week)
+);
+
+CREATE TABLE IF NOT EXISTS staff_time_off (
+  id SERIAL PRIMARY KEY,
+  staff_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  reason VARCHAR(255),
+  CHECK (end_date >= start_date)
+);
